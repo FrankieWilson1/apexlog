@@ -26,6 +26,7 @@ import type { WorkoutSummary } from "../types";
 import { useEffect, useState } from "react";
 import apiFetch from "../config/apiHelper";
 import LoadingScreen from "../components/LoadingScreen";
+import { formatTrackedFields } from "../utils/FormatSet";
 
 /**
  * WorkoutDetail
@@ -168,50 +169,79 @@ export default function WorkoutDetail() {
                   {ex.name}
                 </h3>
 
-                {/* Column headers */}
-                <div className="grid grid-cols-[40px_1fr_60px_60px] gap-2 text-xs font-semibold text-muted mb-2 px-1">
-                  <span className="text-center">Set</span>
-                  <span>Previous</span>
-                  <span className="text-center">Kg</span>
-                  <span className="text-center">Reps</span>
-                </div>
+                {ex.type && ex.type !== "strength" ? (
+                  <>
+                    {/* Column headers */}
+                    <div className="grid grid-cols-[40px_1fr] gap-2 text-xs font-semibold text-muted mb-2 px-1">
+                      <span className="text-center">Set</span>
+                      <span>Details</span>
+                    </div>
 
-                {/* Set rows */}
-                {ex.sets.map((set, j) => (
-                  <div
-                    key={j}
-                    className={`grid grid-cols-[40px_1fr_60px_60px] gap-2 items-center py-2 border-t border-surface/50 ${
-                      set.isCompleted ? "opacity-60" : ""
-                    }`}
-                  >
-                    <span className="text-white font-bold text-center text-sm">
-                      {set.setNumber}
-                    </span>
-                    <span className="text-muted text-sm font-mono truncate">
-                      {set.previousStr}
-                    </span>
-                    {/* Weight cell — green tint when completed */}
-                    <div
-                      className={`rounded-lg py-1.5 text-center text-sm font-bold ${
-                        set.isCompleted
-                          ? "bg-secondary/20 text-secondary"
-                          : "bg-surface text-white"
-                      }`}
-                    >
-                      {set.weight || "—"}
+                    {/* Set rows */}
+                    {ex.sets.map((set, j) => (
+                      <div
+                        key={j}
+                        className={`grid grid-cols-[40px_1fr] gap-2 items-center py-2 border-t border-surface/50 ${
+                          set.isCompleted ? "opacity-60" : ""
+                        }`}
+                      >
+                        <span className="text-white font-bold text-center text-sm">
+                          {set.setNumber}
+                        </span>
+                        <span className="text-muted text-sm truncate">
+                          {formatTrackedFields(set, ex.trackedFields)}
+                        </span>
+                      </div>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    {/* Column headers */}
+                    <div className="grid grid-cols-[40px_1fr_60px_60px] gap-2 text-xs font-semibold text-muted mb-2 px-1">
+                      <span className="text-center">Set</span>
+                      <span>Previous</span>
+                      <span className="text-center">Kg</span>
+                      <span className="text-center">Reps</span>
                     </div>
-                    {/* Reps cell — green tint when completed */}
-                    <div
-                      className={`rounded-lg py-1.5 text-center text-sm font-bold ${
-                        set.isCompleted
-                          ? "bg-secondary/20 text-secondary"
-                          : "bg-surface text-white"
-                      }`}
-                    >
-                      {set.reps || "—"}
-                    </div>
-                  </div>
-                ))}
+
+                    {/* Set rows */}
+                    {ex.sets.map((set, j) => (
+                      <div
+                        key={j}
+                        className={`grid grid-cols-[40px_1fr_60px_60px] gap-2 items-center py-2 border-t border-surface/50 ${
+                          set.isCompleted ? "opacity-60" : ""
+                        }`}
+                      >
+                        <span className="text-white font-bold text-center text-sm">
+                          {set.setNumber}
+                        </span>
+                        <span className="text-muted text-sm font-mono truncate">
+                          {set.previousStr}
+                        </span>
+                        {/* Weight cell — green tint when completed */}
+                        <div
+                          className={`rounded-lg py-1.5 text-center text-sm font-bold ${
+                            set.isCompleted
+                              ? "bg-secondary/20 text-secondary"
+                              : "bg-surface text-white"
+                          }`}
+                        >
+                          {set.weight || "—"}
+                        </div>
+                        {/* Reps cell — green tint when completed */}
+                        <div
+                          className={`rounded-lg py-1.5 text-center text-sm font-bold ${
+                            set.isCompleted
+                              ? "bg-secondary/20 text-secondary"
+                              : "bg-surface text-white"
+                          }`}
+                        >
+                          {set.reps || "—"}
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                )}
 
                 {/* Per-exercise completion summary */}
                 <p className="text-muted text-xs mt-3 text-right">
