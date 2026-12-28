@@ -56,7 +56,7 @@ export default function ExerciseSearch({
   const [isLoading, setIsLoading] = useState(true);
 
   /** Available muscle-group filter chips */
-  const muscleFilters = ["All", "Chest", "Back", "Legs", "Arms", "Shoulders"];
+  const muscleFilters = ["All", "Chest", "Back", "Legs", "Arms", "Shoulders", "Abs", "Cardio"];
   const [activeFilter, setActiveFilter] = useState("All");
 
   /**

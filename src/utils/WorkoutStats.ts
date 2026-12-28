@@ -57,9 +57,19 @@ export function calculateStreak(history: WorkoutSummary[]): number {
   const workoutDays = new Set(
     history
       .map((w) => {
+        if (!/\b\d{4}\b/.test(w.date)) {
+          // Short-form locale dates like "Dec 28" have no year; default to
+          // the current year, or the previous year if that lands in the future.
+          const currentYear = new Date().getFullYear();
+          let parsed = new Date(`${w.date} ${currentYear}`);
+          if (isNaN(parsed.getTime())) return null;
+          if (parsed.getTime() > Date.now()) {
+            parsed = new Date(`${w.date} ${currentYear - 1}`);
+          }
+          return isNaN(parsed.getTime()) ? null : toDateKey(parsed);
+        }
         const d = new Date(w.date);
         if (isNaN(d.getTime())) {
-          // Attempt to parse short-form locale dates like "Mar 7"
           const parsed = new Date(`${w.date} ${new Date().getFullYear()}`);
           return isNaN(parsed.getTime()) ? null : toDateKey(parsed);
         }
