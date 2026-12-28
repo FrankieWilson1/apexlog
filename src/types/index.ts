@@ -134,7 +134,7 @@ export interface ExerciseCardProps {
     exercise: LoggedExercise;
     onUpdateSet: (
         setId: string,
-        field: "weight" | "reps",
+        field: string,
         value: number | "",
     ) => void;
     onToggleSetComplete: (setId: string) => void;
