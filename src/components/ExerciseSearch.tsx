@@ -86,6 +86,7 @@ export default function ExerciseSearch({
               name: exerciseName,
               muscleGroups: [ex.category?.name || "General"],
               secondaryMuscles: ex.equipment?.map((e: any) => e.name) || [],
+              equipment: ex.equipment?.map((e: { name: string }) => e.name) || [],
               description: englishTranslation?.description || "",
               category: ex.category?.name || "",
             };
