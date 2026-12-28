@@ -211,7 +211,11 @@ export default function LiveLogger() {
   const handleAddNewExercise = async (exerciseDef: ExerciseDefinition) => {
     // Fetch workout history to find previous performance for this exercise
     let previousStr = "-";
-    const exerciseType = detectExerciseType(exerciseDef.name, exerciseDef.category);
+    const exerciseType = detectExerciseType(
+      exerciseDef.name,
+      exerciseDef.category,
+      exerciseDef.equipment,
+    );
     const defaultFields = getDefaultTrackedFields(
       exerciseType,
       exerciseDef.name,
@@ -302,12 +306,22 @@ export default function LiveLogger() {
         id: ex.id,
         name: ex.name,
         muscleGroups: ex.muscleGroups,
+        type: ex.type,
+        trackedFields: ex.trackedFields,
         sets: ex.sets.map((s) => ({
           id: s.id,
           setNumber: s.setNumber,
           previousStr: s.previousStr,
           weight: s.weight,
           reps: s.reps,
+          duration: s.duration,
+          distance: s.distance,
+          pace: s.pace,
+          calories: s.calories,
+          floors: s.floors,
+          laps: s.laps,
+          skips: s.skips,
+          holdDuration: s.holdDuration,
           isCompleted: s.isCompleted,
         })),
       })),

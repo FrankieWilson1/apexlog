@@ -28,11 +28,12 @@ export interface ExerciseSet {
     // Cardio / Bodyweight / Flexibility (all optional)
     distance?: number | "";
     duration?: number | "";
-    pace?: string;   // e.g. "5:00 /km"
+    pace?: number | "";
     calories?: number | "";
     floors?: number | "";
     laps?: number | "";
     skips?: number | "";
+    holdDuration?: number | "";
 
     isCompleted: boolean;
 }
